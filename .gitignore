@@ -24,8 +24,10 @@ yarn-error.log*
 .env
 .env.local
 .env.*.local
-# local pouchdb/couch data
+# local pouchdb/couch data, tunnel state and tool binaries
 .data/
+/bin/cloudflared
+/log.txt
 
 # Editor
 .idea

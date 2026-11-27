@@ -22,6 +22,9 @@ api.interceptors.response.use(
     const cfg = error?.config
     if (error?.response?.status === 401 && cfg && !cfg.__retriedNoAuth && USER) {
       cfg.__retriedNoAuth = true
+      // PouchDB-server en modo admin-party rechaza Basic Auth: después del primer
+      // 401 desactivamos auth para no repetir el round-trip en cada petición.
+      api.defaults.auth = null
       const headers = { ...(cfg.headers || {}) }
       delete headers.Authorization
       delete headers.authorization
