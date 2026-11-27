@@ -23,6 +23,7 @@
 - `bin/cloudflared` descargado dentro del proyecto: **cloudflared 2026.11.2**. Está en `.gitignore`; `scripts/deploy-temporal.sh` lo descarga automáticamente si falta.
 - Versiones principales según `package-lock.json`: Quasar 2.27.0, `@quasar/app-vite` 2.4.1, Vite 7.3.8, Vue 3.5.46, Pinia 2.3.1, Axios 1.21.1, sass-embedded 1.100.0.
 - `npm run build` → **Build succeeded**, salida `dist/spa/` (20 JS, 4 CSS).
+- Fix UI verificado: `IndexPage.vue` usa `:ratio="4 / 3"` (numérico) en las tarjetas. Con `ratio="4/3"` como texto, Quasar 2.27 devolvía altura 0 y las fotos no se veían en el grid; el detalle sí funcionaba porque usa `height="480px"`. Comprobación con navegador headless: imágenes de las 3 tarjetas cargadas y con caja de **266x199 px**.
 
 ## 2. Credenciales creadas para CouchDB
 

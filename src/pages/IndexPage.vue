@@ -64,8 +64,8 @@
         >
           <q-card class="app-card cursor-pointer full-height column" @click="$router.push(`/anuncio/${item.id}`)">
             <q-img
-              :src="item.imagen || placeholder"
-              ratio="4/3"
+              :src="item.imagenes?.[0] || item.imagen || placeholder"
+              :ratio="4 / 3"
               class="bg-grey-2"
               :alt="item.titulo"
             >
