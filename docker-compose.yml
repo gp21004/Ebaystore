@@ -1,0 +1,22 @@
+services:
+  couchdb:
+    image: couchdb:3.3
+    container_name: tiendacellphone-couchdb
+    restart: unless-stopped
+    ports:
+      - "5984:5984"
+    environment:
+      COUCHDB_USER: tiendacell_admin
+      COUCHDB_PASSWORD: Tc!2026_Fpi#CellPhone_9b7a
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+      - couchdb_config:/opt/couchdb/etc/local.d
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5984/_up"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  couchdb_data:
+  couchdb_config:
